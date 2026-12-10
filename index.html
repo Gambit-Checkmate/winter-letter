@@ -4,12 +4,12 @@
 <style>
 *{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%;overflow:hidden;background:#061228}main{position:relative;height:100svh}canvas{display:block;width:100%;height:100%}
 nav{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:max(3.8vh,env(safe-area-inset-top));display:flex;gap:.42rem}button{border:1px solid #97b1d75e;background:#0919329e;color:#e3e9f3;border-radius:22px;font:12px/1.15 Georgia,serif;padding:.44em .93em;cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{background:#273850;color:#fff3d8;border-color:#e0cda8}
-.greeting{position:absolute;pointer-events:none;right:4.3%;bottom:4.6%;text-align:right;color:#fffaee;text-shadow:0 0 15px #95abd0,0 1px 5px #152038}.greeting h1{font:clamp(44px,5.8vw,115px)/1.12 "Kaiti SC","KaiTi","STKaiti","Songti SC","Noto Serif CJK SC",serif;margin:0;font-weight:400}.greeting p{font:10px/1.4 Georgia,serif;letter-spacing:.48em;margin:10px 0 0;color:#c3cfe1}
-@media(max-aspect-ratio:4/5){.greeting{right:0;width:100%;text-align:center;bottom:5.2%}.greeting h1{font-size:clamp(51px,13vw,85px)}.greeting p{margin-top:7px}nav{top:18px;right:16px}}
+.greeting{position:absolute;pointer-events:none;right:4.3%;bottom:4.6%;text-align:right;color:#fffaee;text-shadow:0 0 15px #95abd0,0 1px 5px #152038}.greeting .recipient,.greeting h1{font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","Noto Serif CJK SC",serif}.greeting .recipient{display:block;font-size:clamp(24px,3.2vw,63px);line-height:1.2;letter-spacing:.08em;margin-bottom:.25em}.greeting h1{font-size:clamp(44px,5.8vw,115px);line-height:1.12;margin:0;font-weight:400}.greeting p{font:10px/1.4 Georgia,serif;letter-spacing:.48em;margin:10px 0 0;color:#c3cfe1}
+@media(max-aspect-ratio:4/5){.greeting{right:0;width:100%;text-align:center;bottom:5.2%}.greeting .recipient{font-size:clamp(28px,7.2vw,47px)}.greeting h1{font-size:clamp(51px,13vw,85px)}.greeting p{margin-top:7px}nav{top:18px;right:16px}}
 </style>
 <main><canvas id="scene" role="img" aria-label="A silver fir in blue twilight. Gold and blue baubles, spiralling ribbons of light, a gold star, and wrapped gifts in the snow."></canvas>
 <nav aria-label="Animation controls"><button id="replay">↻ Replay</button><button id="snow" aria-pressed="false" aria-label="Heavier snowfall">Snow +</button></nav>
-<div class="greeting" lang="zh-CN"><h1>冬日快乐</h1><p>2026</p></div></main>
+<div class="greeting" lang="zh-CN"><span class="recipient">谢佳鑫</span><h1>冬日快乐</h1><p>2026</p></div></main>
 <script>
 'use strict';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
