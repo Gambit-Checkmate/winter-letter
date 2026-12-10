@@ -4,15 +4,59 @@
 <style>
 *{box-sizing:border-box}html,body,main{margin:0;width:100%;height:100%;overflow:hidden;background:#061228}main{position:relative;height:100svh}canvas{display:block;width:100%;height:100%}
 nav{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:max(3.8vh,env(safe-area-inset-top));display:flex;gap:.42rem}button{border:1px solid #97b1d75e;background:#0919329e;color:#e3e9f3;border-radius:22px;font:12px/1.15 Georgia,serif;padding:.44em .93em;cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{background:#273850;color:#fff3d8;border-color:#e0cda8}
-.greeting{position:absolute;pointer-events:none;right:4.3%;bottom:4.6%;text-align:right;color:#fffaee;text-shadow:0 0 15px #95abd0,0 1px 5px #152038}.greeting .recipient,.greeting h1{font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","Noto Serif CJK SC",serif}.greeting .recipient{display:block;font-size:clamp(24px,3.2vw,63px);line-height:1.2;letter-spacing:.08em;margin-bottom:.25em}.greeting h1{font-size:clamp(44px,5.8vw,115px);line-height:1.12;margin:0;font-weight:400}.greeting p{font:10px/1.4 Georgia,serif;letter-spacing:.48em;margin:10px 0 0;color:#c3cfe1}
-@media(max-aspect-ratio:4/5){.greeting{right:0;width:100%;text-align:center;bottom:5.2%}.greeting .recipient{font-size:clamp(28px,7.2vw,47px)}.greeting h1{font-size:clamp(51px,13vw,85px)}.greeting p{margin-top:7px}nav{top:18px;right:16px}}
+.greeting{position:absolute;pointer-events:none;right:4.3%;bottom:4.6%;text-align:right;color:#fffaee;text-shadow:0 0 15px #95abd0,0 1px 5px #152038}.greeting .recipient,.greeting h1{font-family:"Kaiti SC","KaiTi","STKaiti","Songti SC","Noto Serif CJK SC",serif}.greeting .recipient{display:block;font-size:clamp(24px,3.2vw,63px);line-height:1.2;letter-spacing:.08em;margin-bottom:.25em}.greeting h1{font-size:clamp(44px,5.8vw,115px);line-height:1.12;margin:0;font-weight:400}
+.signature{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin:10px 0 0;color:#99a9bd;font:10px/1.4 Georgia,serif;letter-spacing:.035em;text-shadow:none}
+.cat-play{position:relative;width:32px;height:14px;opacity:.78}
+.cat-play canvas{position:absolute;bottom:0}
+.kitten{left:0;width:21px;height:14px;transform-origin:70% 85%}
+.yarn{right:2px;width:7px;height:7px}
+@media(prefers-reduced-motion:no-preference){
+  .kitten{animation:pounce 5.2s ease-in-out infinite}
+  .yarn{animation:roll 5.2s ease-in-out infinite}
+  @keyframes pounce{
+    0%,60%,91%,100%{transform:none}
+    66%{transform:translateY(1px) scale(1.03,.88)}
+    74%{transform:translate(3px,-4px) rotate(-8deg)}
+    81%{transform:translate(5px,0) rotate(6deg)}
+    85%{transform:translate(4px,0)}
+  }
+  @keyframes roll{
+    0%,79%,100%{transform:none}
+    87%,92%{transform:translateX(3px) rotate(66deg)}
+  }
+}
+@media(max-aspect-ratio:4/5){.greeting{right:0;width:100%;text-align:center;bottom:5.2%}.greeting .recipient{font-size:clamp(28px,7.2vw,47px)}.greeting h1{font-size:clamp(51px,13vw,85px)}.signature{margin-top:7px;justify-content:center}nav{top:18px;right:16px}}
 </style>
 <main><canvas id="scene" role="img" aria-label="A silver fir in blue twilight. Gold and blue baubles, spiralling ribbons of light, a gold star, and wrapped gifts in the snow."></canvas>
 <nav aria-label="Animation controls"><button id="replay">↻ Replay</button><button id="snow" aria-pressed="false" aria-label="Heavier snowfall">Snow +</button></nav>
-<div class="greeting" lang="zh-CN"><span class="recipient">谢佳鑫</span><h1>冬日快乐</h1><p>2026</p></div></main>
+<div class="greeting" lang="zh-CN"><span class="recipient">谢佳鑫</span><h1>冬日快乐</h1>
+  <p class="signature" lang="en">from Liu JianPing<span class="cat-play" aria-hidden="true">
+    <canvas class="kitten" width="84" height="56"></canvas><canvas class="yarn" width="28" height="28"></canvas>
+  </span></p>
+</div></main>
 <script>
 'use strict';
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d',{alpha:false});
+function drawSignature(){
+  const cat=document.querySelector('.kitten').getContext('2d');
+  cat.scale(4,4);
+  cat.lineCap='round';
+  cat.lineJoin='round';
+  cat.strokeStyle=cat.fillStyle='#f3f0e9';
+  cat.lineWidth=1.45;
+  // Tail, back legs and the paw reaching for the ball.
+  cat.stroke(new Path2D('M6.3 8.2 C2.2 8.8 .3 6.2 1.8 3.7 Q2.8 2.3 2.2 1.3 M6.5 9.5 Q6 12 3.4 12.1 M9 10 Q8.8 12.7 7.2 13 M13.5 8.5 Q16.4 10.1 19.6 9.3 M13 9.7 Q14.9 11.9 17 11.6'));
+  cat.fill(new Path2D('M4.8 8.8 C4.4 5.7 7.8 4.8 10.7 5.6 L12 5.8 L11.8 1.8 L14.1 3.5 L16 1.1 L16.9 4 Q18.3 5 18.4 6.4 Q17.5 8.7 14.8 8.8 C12.2 10.3 9.7 11.2 7.7 10.8 Q5.2 10.9 4.8 8.8 Z'));
+  cat.fillStyle='#57687d';
+  cat.beginPath();cat.arc(16.5,5.3,.48,0,2*Math.PI);cat.fill();
+  const yarn=document.querySelector('.yarn').getContext('2d');
+  yarn.scale(4,4);
+  yarn.fillStyle='#cbb69f';
+  yarn.beginPath();yarn.arc(3.5,3.5,3.1,0,2*Math.PI);yarn.fill();
+  yarn.strokeStyle='#897b77';yarn.lineWidth=.55;
+  yarn.stroke(new Path2D('M1.6 1.6 Q4.2 2 6.1 4 M.7 3 Q3 3.2 5.4 5.7 M2.1 5.9 Q3.3 3.6 5.8 2.1'));
+}
+drawSignature();
 const TAU=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x)),sm=x=>(x=clamp(x),x*x*(3-2*x));
 let state=82361;function random(){state=(1664525*state+1013904223)>>>0;return state/4294967296}
 const between=(a,b)=>a+random()*(b-a),pick=a=>a[Math.floor(random()*a.length)],gauss=()=>random()+random()+random()-1.5;
